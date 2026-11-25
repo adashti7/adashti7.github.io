@@ -2,12 +2,8 @@
 title: "This is the about.qmd page title"
 ---
 
-This is a Quarto website.
+I'm a senior at Claremont McKenna College studying Economics with a Data Science sequence.
 
-## This is a header
+I'm the CEO of Sagehen Capital Management, a student-run investment fund across the five Claremont Colleges that manages approximately $1.4 million. I have previously interned at AQR Capital Management, Point72, and Churchill Downs.
 
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
+My interests include public equity investing and fundamental research, private markets, financial institutions, economic development, and using data to answer economic questions.

@@ -1,20 +1,10 @@
 ---
 title: "This is my now.qmd page title"
 ---
+What I'm focused on right now:
 
-This is a Quarto website.
+- Finishing my senior year at Claremont McKenna College.
+- Leading Sagehen Capital Management as CEO.
+- Building [Same Wealth, Different Markets](pages/project/page01.qmd), a data visualization project on why economies with similar income levels have such different stock markets.
 
-## This is a header
-
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
-
-
-[My Now page](now.qmd)
-
-[My Project page](pages/project/index.qmd)
-
-[Go back home](index.qmd)
+*Last updated November 2026.*

@@ -67,14 +67,7 @@
     "href": "now.html",
     "title": "This is my now.qmd page title",
     "section": "",
-    "text": "This is a Quarto website."
-  },
-  {
-    "objectID": "now.html#this-is-a-header",
-    "href": "now.html#this-is-a-header",
-    "title": "This is my now.qmd page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\nMy Now page\nMy Project page\nGo back home"
+    "text": "What I’m focused on right now:\n\nFinishing my senior year at Claremont McKenna College.\nLeading Sagehen Capital Management as CEO.\nBuilding Same Wealth, Different Markets, a data visualization project on why economies with similar income levels have such different stock markets.\n\nLast updated November 2026."
   },
   {
     "objectID": "index.html",
@@ -116,14 +109,7 @@
     "href": "about.html",
     "title": "This is the about.qmd page title",
     "section": "",
-    "text": "This is a Quarto website."
-  },
-  {
-    "objectID": "about.html#this-is-a-header",
-    "href": "about.html#this-is-a-header",
-    "title": "This is the about.qmd page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …"
+    "text": "I’m a senior at Claremont McKenna College studying Economics with a Data Science sequence.\nI’m the CEO of Sagehen Capital Management, a student-run investment fund across the five Claremont Colleges that manages approximately $1.4 million. I have previously interned at AQR Capital Management, Point72, and Churchill Downs.\nMy interests include public equity investing and fundamental research, private markets, financial institutions, economic development, and using data to answer economic questions."
   },
   {
     "objectID": "pages/project/index.html",
