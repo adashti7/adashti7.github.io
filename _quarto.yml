@@ -44,13 +44,7 @@ website:
 
     right: # right side of navbar
       - icon: github
-        href: https://github.com/adashti7
-      - icon: linkedin
-        href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
-      - icon: twitter-x
-        href: https://x.com/CMCnews
-      - icon: bluesky
-        href: https://bsky.app/profile/cmc.edu
+        href: https://github.com/adashti7/adashti7.github.io
 #      - icon: rss
 #        href: blog.xml
 

@@ -1,5 +1,5 @@
 ---
-title: "This is the about.qmd page title"
+title: "About"
 ---
 
 I'm a senior at Claremont McKenna College studying Economics with a Data Science sequence.

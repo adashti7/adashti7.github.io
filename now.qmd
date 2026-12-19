@@ -1,5 +1,5 @@
 ---
-title: "This is my now.qmd page title"
+title: "Now"
 ---
 What I'm focused on right now:
 
@@ -7,4 +7,4 @@ What I'm focused on right now:
 - Leading Sagehen Capital Management as CEO.
 - Building [Same Wealth, Different Markets](pages/project/page01.qmd), a data visualization project on why economies with similar income levels have such different stock markets.
 
-*Last updated November 2026.*
+*Last updated December 2026.*

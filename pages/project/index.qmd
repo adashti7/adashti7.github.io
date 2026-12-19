@@ -7,7 +7,7 @@ Why do economies with similar income levels have such different stock markets? T
 
 [Read the project](page01.qmd){.btn .btn-primary}
 
-![](figs/02-development-scatter.png){fig-alt="Scatter plot of GDP per capita against stock market capitalization as a percent of GDP, with the ten exceptions highlighted."}
+![](figs/02-development-scatter.png){fig-alt="Scatter plot of GDP per capita against stock market capitalization as a percent of GDP, with the ten exceptions marked in color."}
 
 ## About the project
 
