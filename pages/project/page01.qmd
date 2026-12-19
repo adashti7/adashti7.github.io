@@ -193,12 +193,13 @@ Each bar counts the economies whose stock market falls in a given size range. Th
 
 ```{r}
 #| label: viz-02-development-scatter
-#| fig-alt: "Scatter plot of GDP per capita against stock market capitalization as a percent of GDP, both on logarithmic axes, with a fitted line and the selected exceptions labeled. The line slopes up, but the dots are widely spread around it."
+#| fig-alt: "Scatter plot of GDP per capita against stock market capitalization as a percent of GDP, both on logarithmic axes, with a fitted line, shaded 95% confidence band, and the selected exceptions labeled. The line slopes up, but the dots are widely spread around it."
 
 plot_development <- ggplot(reference_data, aes(x = gdp_per_capita, y = market_cap_gdp)) +
   geom_smooth(
-    method = "lm", formula = y ~ x, se = FALSE,
-    color = project_colors[["ink"]], linewidth = 0.6
+    method = "lm", formula = y ~ x, se = TRUE,
+    color = project_colors[["ink"]], fill = project_colors[["other"]],
+    alpha = 0.25, linewidth = 0.6
   ) +
   geom_point(aes(color = pattern_group), size = 2.6, alpha = 0.85) +
   # Every economy is passed to the labeller (gray ones with an empty label) so
@@ -219,7 +220,7 @@ plot_development <- ggplot(reference_data, aes(x = gdp_per_capita, y = market_ca
     title = "Richer economies tend to have deeper stock markets",
     subtitle = wrap_text(paste0(
       "Each dot is one economy in ", reference_year,
-      ". The line shows the market size expected at each income level."
+      ". The line and shaded band show expected market size and its 95% confidence interval."
     ), width = 92),
     x = "GDP per capita (PPP, constant 2021 international $, log scale)",
     y = "Market capitalization (% of GDP, log scale)",
@@ -229,7 +230,7 @@ plot_development <- ggplot(reference_data, aes(x = gdp_per_capita, y = market_ca
 show_and_save(plot_development, "02-development-scatter")
 ```
 
-Each dot is an economy, placed by its income per person (left to right) and its stock market depth (bottom to top). The line slopes upward, so richer economies do tend to have deeper stock markets, and an economy that is ten times richer is expected to have a market about three times deeper relative to its GDP. The pattern is loose, though, and among economies with incomes between roughly \$45,000 and \$65,000 per person, market depth runs from about 10% of GDP in Czechia to about 1,000% in Hong Kong. The colored dots are the ten exceptions examined in the rest of the project: blue for markets much larger than the line predicts, orange for markets much smaller.
+Each dot is an economy, placed by its income per person (left to right) and its stock market depth (bottom to top). The line slopes upward, so richer economies do tend to have deeper stock markets, and an economy that is ten times richer is expected to have a market about three times deeper relative to its GDP. The pattern is loose, though, as shown by the shaded 95% confidence band and the wide spread of dots: among economies with incomes between roughly \$45,000 and \$65,000 per person, market depth runs from about 10% of GDP in Czechia to about 1,000% in Hong Kong. The colored dots are the ten exceptions examined in the rest of the project: blue for markets much larger than the line predicts, orange for markets much smaller.
 
 ```{r}
 #| label: baseline-check
@@ -656,7 +657,7 @@ In market depth, the two groups have moved further apart since 2005, although pa
 
 ```{r}
 #| label: viz-10-profile-heatmap
-#| fig-alt: "Heatmap with the selected economies as rows and five financial-system measures as columns. Color shows each economy's rank among all economies, and each cell prints the actual value."
+#| fig-alt: "Heatmap with the selected economies as rows and five financial-system measures as columns. Blue cells mark ranks above the median, orange cells mark ranks below the median, and each cell prints the actual value."
 #| fig-height: 6
 
 indicator_labels <- c(
@@ -692,7 +693,7 @@ profile_data <- reference_data |>
       TRUE                              ~ label_pct(signif(value, 2))
     ),
     text_color = if_else(
-      !is.na(percentile) & percentile > 40,
+      !is.na(percentile) & percentile >= 90,
       "white",
       project_colors[["ink"]]
     )
@@ -704,12 +705,17 @@ plot_profile <- ggplot(profile_data, aes(x = indicator_label, y = economy, fill 
   facet_grid(pattern_group ~ ., scales = "free_y", space = "free_y") +
   scale_x_discrete(position = "top") +
   scale_color_identity() +
-  # Sequential, perceptually uniform palette: darker = higher rank. Blue and
-  # orange stay reserved for "above" and "below expected" everywhere else.
-  scale_fill_viridis_c(
-    option = "mako", direction = -1, begin = 0.08, end = 0.92,
-    limits = c(0, 100), na.value = "white",
-    breaks = c(0, 50, 100), labels = c("Lowest rank", "Median", "Highest rank"),
+  # Diverging Okabe-Ito palette matching the rest of the project:
+  # orange = below median, light gray = median, blue = above median.
+  scale_fill_gradient2(
+    low = project_colors[["below"]],
+    mid = "#F4F4F4",
+    high = project_colors[["above"]],
+    midpoint = 50,
+    limits = c(0, 100),
+    na.value = "white",
+    breaks = c(0, 50, 100),
+    labels = c("Lowest rank", "Median", "Highest rank"),
     name = NULL
   ) +
   labs(
@@ -732,7 +738,7 @@ plot_profile <- ggplot(profile_data, aes(x = indicator_label, y = economy, fill 
 show_and_save(plot_profile, "10-profile-heatmap", height = 6)
 ```
 
-This chart puts five measures side by side for the ten exceptions. The number in each cell is the actual value, and the shade shows where that value ranks among all 72 economies, so darker cells have a higher rank and mid-tone cells sit near the median. Market size and yearly trading both split the groups cleanly, and while market size does that by design, so does trading, since every above-expected economy is above the median on trading and every below-expected economy is below it. The other columns are more mixed, since bank credit is close to the median for most economies on both sides (apart from Hong Kong at the top and Romania near the bottom), and listed companies per person runs against expectations, with India, South Africa, and Iran below the median and Bulgaria and Bermuda above it. Hong Kong is the only economy that is dark across its entire row, and cells marked "no data" are missing values and not zeros.
+This chart puts five measures side by side for the ten exceptions. The number in each cell is the actual value, and the color shows where that value ranks among all 72 economies, with blue above the median, light gray near the median, and orange below it. Market size and yearly trading both split the groups cleanly, and while market size does that by design, so does trading, since every above-expected economy is above the median on trading and every below-expected economy is below it. The other columns are more mixed, since bank credit sits near the median for most economies on both sides (apart from Hong Kong at the top and Romania near the bottom), and listed companies per person runs against expectations, with India, South Africa, and Iran below the median and Bulgaria and Bermuda above it. Hong Kong is the only economy that is deep blue across its entire row, and cells marked "no data" are missing values and not zeros.
 
 ## Discussion
 
@@ -758,7 +764,7 @@ This project cannot say why these differences exist. A small stock market is not
 ## References
 
 - World Bank. *World Development Indicators*. https://databank.worldbank.org/source/world-development-indicators. The six indicators used here are GDP per capita, PPP (NY.GDP.PCAP.PP.KD), market capitalization of listed domestic companies as a % of GDP (CM.MKT.LCAP.GD.ZS), stocks traded as a % of GDP (CM.MKT.TRAD.GD.ZS), listed domestic companies (CM.MKT.LDOM.NO), domestic credit to the private sector by banks as a % of GDP (FD.AST.PRVT.GD.ZS), and population (SP.POP.TOTL). Downloaded with the `WDI` R package (Arel-Bundock, V.).
-- Okabe, M., and Ito, K. (2008). "Color Universal Design (CUD): How to Make Figures and Presentations That Are Friendly to Colorblind People." https://jfly.uni-koeln.de/color/. I used the blue and vermillion from this palette for the two groups of exceptions.
+- Okabe, M., and Ito, K. (2008). "Color Universal Design (CUD): How to Make Figures and Presentations That Are Friendly to Colorblind People." https://jfly.uni-koeln.de/color/. I used the blue and vermillion from this palette across the charts.
 - Wickham, H. *ggplot2: Elegant Graphics for Data Analysis*. https://ggplot2.tidyverse.org/. Reference for the chart types and the `labs()` and `theme()` layers.
 - Wilke, C. O. *Fundamentals of Data Visualization*. https://clauswilke.com/dataviz/. Background on direct labeling and on using color to highlight.
 
