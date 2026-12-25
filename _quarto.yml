@@ -34,10 +34,6 @@ website:
       - href: about.qmd             # about page
         text: About                 # about page title
 
-      # optional resume; comment out it not desired
-      - href: files/resume.pdf      # pdf file
-        text: Resume                 # resume page title
-
       # data visualization project (single page, no dropdown)
       - text: "Data Viz Project"         # page text
         href: pages/project/page01.qmd   # the project page
